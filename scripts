@@ -1,1 +1,4 @@
 
+#!/bin/bash
+sudo dnf install httpd -y
+sudo systemctl enable --now httpd
