@@ -1,1 +1,47 @@
+# AWS Highly Available Web Application – Architecture
 
+## 1. Project Overview
+This project demonstrates a highly available web application using AWS services.
+
+## 2. AWS Infrastructure
+
+- VPC with 2 Public Subnets and 2 Private Subnets.
+- Application Load Balancer deployed in Public Subnets.
+- Two EC2 Instances deployed in Private Subnets.
+- Apache Web Server installed on both EC2 Instances.
+- Target Group manages traffic between both EC2 Instances.
+- NAT Gateway provides outbound internet access to Private EC2 Instances.
+- AWS Systems Manager (SSM) provides secure EC2 access without SSH.
+
+## 3. Traffic Flow
+
+1. User sends an HTTP request.
+2. Internet Gateway allows internet traffic to reach the public ALB.
+3. Application Load Balancer receives the request.
+4. Target Group distributes traffic between EC2 instances.
+5. EC2 instances serve the website using Apache.
+
+## 4. Management Flow
+
+- SSM VPC Endpoints provide private connectivity to AWS Systems Manager.
+- EC2 instances are managed through Session Manager.
+- NAT Gateway provides outbound internet access for software updates.
+
+## 5. High Availability
+
+- Two Availability Zones.
+- Two EC2 web servers.
+- Application Load Balancer for traffic distribution.
+- Health checks to identify unhealthy instances.
+
+## 6. Project Testing
+
+- Apache service status checked.
+- Website accessed using ALB DNS name.
+- Both EC2 instances registered in Target Group.
+
+## 7. Future Enhancement
+
+- Route 53 custom domain configuration.
+- Auto Scaling Group.
+- HTTPS using ACM SSL Certificate.
